@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streamed Cities Atlas</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#14181d;color:#e9edf2}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;margin:0}
+header{display:flex;align-items:center;gap:.75rem;padding:.55rem 1rem;border-bottom:1px solid #ffffff22}
+select{font:inherit;max-width:100%;min-width:0;padding:.35rem .5rem}
+#note{opacity:.6;font-size:.85rem}
+iframe{display:block;width:100%;height:100%;border:0}
+</style></head><body>
+<header><label for="atlas-city">City</label><select id="atlas-city"><option value="san-diego-streamed">San Diego</option><option value="tampa-bay-streamed">Tampa Bay</option><option value="miami-streamed">Miami</option><option value="columbus-ohio-streamed">Columbus, Ohio</option><option value="pittsburgh-streamed">Pittsburgh</option><option value="san-juan-streamed">San Juan, Puerto Rico</option><option value="sacramento-streamed">Sacramento</option><option value="houston-streamed">Houston</option><option value="dallas-streamed">Dallas</option><option value="san-antonio-streamed">San Antonio</option><option value="green-bay-streamed">Green Bay</option><option value="clemson-streamed">Clemson</option></select><span id="note"></span></header>
+<main style="min-width:0;min-height:0"><iframe id="viewer" title="City map"></iframe></main>
+<script>
+const sel=document.getElementById('atlas-city'),f=document.getElementById('viewer'),note=document.getElementById('note');
+const want=location.hash.slice(1);
+if([...sel.options].some(o=>o.value===want))sel.value=want;
+function show(){note.textContent='Loading city data…';f.onload=()=>note.textContent='';f.src='cities/'+sel.value+'.html';history.replaceState(null,'','#'+sel.value);}
+sel.addEventListener('change',show);show();
+</script></body></html>
